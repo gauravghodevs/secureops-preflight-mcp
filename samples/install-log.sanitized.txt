@@ -1,0 +1,19 @@
+$ ./scripts/verify-bundle.sh dist/airgap-bundle cosign.pub
+==> 1. Verifying Cosign bundle on SHA256SUMS...
+Verified OK
+==> 2. Verifying file checksums...
+charts/payment-api-0.1.0.tgz: OK
+images/busybox_1.36.tar: OK
+images/ghcr.io_gauravghodevs_secureops-payment-api_52a02d8.tar: OK
+images.txt: OK
+image-map.txt: OK
+Bundle verification PASSED.
+
+$ helm install payment-api dist/airgap-bundle/charts/payment-api-0.1.0.tgz \
+  --namespace payment-api-airgap --create-namespace \
+  --set global.imageRegistry=registry.internal:5000 \
+  --set preUpgradeHook.image=registry.internal:5000/busybox:1.36
+NAME: payment-api
+NAMESPACE: payment-api-airgap
+STATUS: deployed
+REVISION: 1
