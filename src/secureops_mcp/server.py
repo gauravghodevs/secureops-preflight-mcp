@@ -7,9 +7,11 @@ mcp = FastMCP("secureops-preflight")
 
 
 @mcp.tool()
-def preflight_check(bundle_dir: str | None = None) -> list[dict[str, str]]:
+def preflight_check(
+    bundle_dir: str | None = None, pub_key: str | None = None
+) -> list[dict[str, str]]:
     """Run air-gap and Kubernetes pre-flight checks returning PASS, FAIL, or SKIP."""
-    return run_preflight(bundle_dir=bundle_dir)
+    return run_preflight(bundle_dir=bundle_dir, pub_key=pub_key)
 
 
 @mcp.tool()
